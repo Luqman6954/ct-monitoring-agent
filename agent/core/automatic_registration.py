@@ -87,23 +87,42 @@ class StateStore:
 
     @contextmanager
     def setup_lock(self):
-        self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.directory.mkdir(
+            parents=True, exist_ok=True, mode=0o700
+        )
+
         if os.name != "nt":
             os.chmod(self.directory, 0o700)
-        fd = os.open(self.directory / "setup.lock", os.O_CREAT | os.O_RDWR, 0o600)
+
+        fd = os.open(
+            self.directory / "setup.lock",
+            os.O_CREAT | os.O_RDWR,
+            0o600
+        )
+
         with os.fdopen(fd, "r+b") as lock:
-            # Lock the first byte without reading or rewriting
-            # a region that another process may already hold.
             lock.seek(0)
+
             try:
                 if os.name == "nt":
                     import msvcrt
-                    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                    msvcrt.locking(
+                        lock.fileno(),
+                        msvcrt.LK_NBLCK,
+                        1
+                    )
                 else:
                     import fcntl
-                    fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    fcntl.flock(
+                        lock.fileno(),
+                        fcntl.LOCK_EX | fcntl.LOCK_NB
+                    )
+
             except OSError:
-                raise RegistrationError("Another setup window is already open.") from None
+                raise RegistrationError(
+                    "Another setup window is already open."
+                ) from None
+
             yield
 
     def load(self):
