@@ -92,11 +92,8 @@ class StateStore:
             os.chmod(self.directory, 0o700)
         fd = os.open(self.directory / "setup.lock", os.O_CREAT | os.O_RDWR, 0o600)
         with os.fdopen(fd, "r+b") as lock:
-            lock.seek(0)
-            if not lock.read(1):
-                lock.seek(0)
-                lock.write(b"0")
-                lock.flush()
+            # Lock the first byte without reading or rewriting
+            # a region that another process may already hold.
             lock.seek(0)
             try:
                 if os.name == "nt":
