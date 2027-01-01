@@ -14,7 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
-AGENT_VERSION = "1.0.0"
+AGENT_VERSION = "1.0.1"
 POLL_SECONDS = 10
 REGISTRATION_PATH = "/api/v1/agent/registration-requests"
 

@@ -1,7 +1,7 @@
 [Setup]
 AppId={{C1C5CFD7-EC83-4CF4-9859-9AB986924ED5}
 AppName=ICT Monitoring Agent
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=Intelligent ICT Maintenance System
 DefaultDirName={localappdata}\Programs\ICT Monitoring Agent
 DefaultGroupName=ICT Monitoring Agent

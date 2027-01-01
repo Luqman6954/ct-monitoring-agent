@@ -55,7 +55,7 @@ class SetupWizard:
                  font=("TkDefaultFont", 14, "bold")).grid(row=0, column=0, sticky="w")
         self.name = tk.StringVar(value=self.details["computer_name"])
         self.location = tk.StringVar()
-        self.url = tk.StringVar(value="http://127.0.0.1:8000")
+        self.url = tk.StringVar(value="https://ict-maintenance-backend.onrender.com")
         self.inputs = []
         for i, (label, variable) in enumerate([
             ("Device name", self.name), ("Location / laboratory", self.location),
