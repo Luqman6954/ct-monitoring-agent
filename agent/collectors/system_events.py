@@ -17,6 +17,11 @@ def collect_system_events(device_id):
         'Microsoft-Windows-Ntfs',
         'storahci',
         'stornvme',
+        'storport',
+        'Microsoft-Windows-Storage-Storport',
+        'iaStorA',
+        'iaStorAC',
+        'iaStorVD',
         'Microsoft-Windows-WHEA-Logger',
         'Microsoft-Windows-Kernel-Power',
         'Microsoft-Windows-Kernel-Processor-Power',
@@ -43,8 +48,7 @@ def collect_system_events(device_id):
                 event_code = [string]$_.Id
                 source = $_.ProviderName
                 level = $_.Level
-                occurred_at = $_.TimeCreated.
-                    ToUniversalTime().ToString("o")
+                occurred_at = $_.TimeCreated.ToUniversalTime().ToString("o")
             }
         }
     )

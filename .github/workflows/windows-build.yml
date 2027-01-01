@@ -33,6 +33,9 @@ jobs:
       - name: Test monitoring
         run: python -m unittest discover -s tests -p "test_registered_monitor.py" -v
 
+      - name: Test Windows storage diagnostics
+        run: python -m unittest discover -s tests -p "test_windows_storage.py" -v
+
       - name: Build application
         run: |
           python -m PyInstaller --noconfirm --clean --onedir --windowed --name ICT-Monitoring-Agent --collect-data tzdata ict_agent.py
