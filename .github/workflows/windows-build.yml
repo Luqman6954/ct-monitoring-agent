@@ -1,0 +1,61 @@
+name: Build Windows Agent
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          architecture: x64
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-build.txt
+
+      - name: Test registration
+        run: python -m unittest discover -s tests -p "test_automatic_registration.py" -v
+
+      - name: Test monitoring
+        run: python -m unittest discover -s tests -p "test_registered_monitor.py" -v
+
+      - name: Build application
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name ICT-Monitoring-Agent --collect-data tzdata ict_agent.py
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+
+          if (!(Test-Path $compiler)) {
+            choco install innosetup -y --no-progress
+          }
+
+          & $compiler "installer\ICTMonitoringAgent.iss"
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: ICT-Monitoring-Agent-Windows
+          path: installer/output/ICT-Monitoring-Agent-Setup.exe
+          if-no-files-found: error
+          retention-days: 30
